@@ -14,6 +14,7 @@ export function workspace(ctx: WindowContext, session: Session) {
   const files = ctx.GetService("Workspace");
   const layout = ctx.GetService("Layout");
   const changed = ctx.CreateSignal<[]>();
+  const filter = ctx.CreateEditor("");
   const tabs: string[] = [];
   const drafts = new Map<string, Draft>();
   const opening = new Set<string>();
@@ -277,6 +278,12 @@ export function workspace(ctx: WindowContext, session: Session) {
     if (!tabs.includes(path)) tabs.push(path);
     select(path);
   }
+  filter.Submitted.Connect((text) => {
+    const query = text.trim();
+    if (!query) return;
+    const match = tree?.Find(query)[0];
+    if (match) open(match);
+  });
   function close(index: number) {
     const [removed] = tabs.splice(index, 1);
     if (removed === active) select(tabs[index] ?? tabs[index - 1]);
@@ -391,15 +398,23 @@ export function workspace(ctx: WindowContext, session: Session) {
   function render(view: View, props: PanelProps) {
     if (props.active) schedule();
     const isNarrow = props.width < 480;
+    const query = filter.Text();
     const editorVersion = active ? drafts.get(active)?.editor.Version() : "";
     return view.Memo(
       "workspace",
-      `${session.serverId}:${session.id}:${session.directory}:${changed.Version()}:${tree?.Version()}:${doc?.Version()}:${editorVersion}:${isNarrow}`,
+      `${session.serverId}:${session.id}:${session.directory}:${changed.Version()}:${tree?.Version()}:${doc?.Version()}:${editorVersion}:${filter.Version()}:${query}:${isNarrow}`,
       () => {
         const sidebar = ui.col({ h: "full", w: "full", minH: 0, gap: 6 }, [
+          ui.field({
+            key: "project-file-filter",
+            editor: filter,
+            variant: "filter",
+            placeholder: "Filter files",
+          }),
           tree &&
             ui.fileTree({
               tree,
+              filter: query,
               grow: 1,
               minH: 0,
               selectedPath: active || undefined,
