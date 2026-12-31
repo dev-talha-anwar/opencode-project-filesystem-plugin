@@ -23,11 +23,11 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p gui",
+    "build:gui": "tsc -p gui",
     "check": "tsc -p gui",
     "format": "prettier --write package.json gui README.md",
     "format:check": "prettier --check package.json gui README.md",
-    "prepack": "npm run check"
+    "package:check": "npm run check"
   },
   "dependencies": {
     "@opencode/plugin": "2.6.7"
