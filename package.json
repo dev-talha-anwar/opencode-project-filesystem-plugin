@@ -1,5 +1,5 @@
 {
-  "name": "@morozinc/opencode-project-filesystem-plugin",
+  "name": "@morozinc/opencode-project-explorer",
   "version": "0.4.0",
   "license": "MIT",
   "repository": "git+https://github.com/ShiftHackZ/opencode-project-filesystem-plugin.git",
