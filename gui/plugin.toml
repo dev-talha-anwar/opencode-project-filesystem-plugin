@@ -1,7 +1,7 @@
 #:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
-id = "opencode-project-filesystem-plugin"
-name = "Project filesystem"
-version = "0.2.0"
+id = "opencode-project-explorer"
+name = "Project Explorer"
+version = "0.4.0"
 contract = "1.22"
 entry = "init.ts"
-capabilities = ["server-rpc"]
+capabilities = ["workspace-write"]

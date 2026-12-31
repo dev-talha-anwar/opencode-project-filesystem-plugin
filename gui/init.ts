@@ -1,9 +1,8 @@
 import plugin from "@opencode/plugin";
-import { observe } from "./changes";
 import { workspace } from "./workspace";
 
 const id = "project",
-  title = "Project filesystem",
+  title = "Project Explorer",
   icon = "file-tree";
 export default plugin.defineWindow((ctx) => {
   const sessions = ctx.GetService("Sessions");
@@ -33,9 +32,7 @@ export default plugin.defineWindow((ctx) => {
     for (const [tab, state] of workspaces) {
       if (!session || tab !== key(session)) state.dispose();
     }
-    // Capture the baseline when Desktop first routes the session, before opening this panel.
     if (session) {
-      task.spawn(observe, ctx, session);
       if (["visible", "selected"].includes(layout.PanelState(id, session.id)))
         mount(session);
     }

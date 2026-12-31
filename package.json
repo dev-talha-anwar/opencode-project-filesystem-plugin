@@ -1,6 +1,6 @@
 {
   "name": "@morozinc/opencode-project-filesystem-plugin",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "license": "MIT",
   "repository": "git+https://github.com/ShiftHackZ/opencode-project-filesystem-plugin.git",
   "keywords": [
@@ -12,28 +12,25 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "description": "A JetBrains-style project tree and session diff panel for OpenCode Desktop.",
+  "description": "A VS Code-style project explorer and file editor for OpenCode Desktop.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
     "./gui-experimental": "./gui/plugin.toml"
   },
   "files": [
     "gui",
-    "src",
     "docs/screenshots",
     "README.md"
   ],
   "scripts": {
     "build": "tsc -p gui",
-    "check": "tsc --noEmit && tsc -p gui",
-    "format": "prettier --write src package.json tsconfig.json gui README.md",
-    "format:check": "prettier --check src package.json tsconfig.json gui README.md",
+    "check": "tsc -p gui",
+    "format": "prettier --write package.json gui README.md",
+    "format:check": "prettier --check package.json gui README.md",
     "prepack": "npm run check"
   },
   "dependencies": {
-    "@opencode/plugin": "2.6.4",
-    "zod": "^4.4.0"
+    "@opencode/plugin": "2.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -1,52 +1,55 @@
-# OpenCode Project Filesystem
+# Project Explorer
 
-Browse project files and review what changed during an OpenCode Desktop session.
-The read-only sidebar is inspired by the Project and Commit views in JetBrains IDEs.
+Browse project files in a VS Code-style explorer, preview syntax-highlighted
+files, and edit local text files.
 
-## Quick install
+## Install a local fork
 
-For OpenCode Desktop 2.6.4, install the Rune version from [npm](https://www.npmjs.com/package/@morozinc/opencode-project-filesystem-plugin):
+For OpenCode Desktop 2.6.7, add the absolute path to this folder to the
+`plugins` array in your global `opencode.json` or `opencode.jsonc`:
 
-```sh
-opencode plugin add @morozinc/opencode-project-filesystem-plugin@0.2.0
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["/absolute/path/to/opencode-project-filesystem-plugin"],
+}
 ```
 
-Enable **Project filesystem** when prompted. The Rune UI uses `server-rpc`
-for read-only comparisons.
+Preserve any existing config fields and plugin entries. In Desktop, enable
+**Project Explorer** under **Settings → Extensions → Plugins**. It requests
+only `workspace-write`, needed to save files.
 
 ## Usage
 
-Open **Project filesystem** from the session side panel’s **+** menu or run
-**Open Project filesystem** from the command palette.
+Open **Project Explorer** from the session side panel’s **+** menu or run
+**Open Project Explorer** from the command palette.
 
-### Project
+## Explorer and editor
 
-Click a file to preview it. If it’s already open, the plugin switches to its
-existing tab. Project mode also works in remote sessions.
+The folder tree is on the left, with open file tabs and the selected file on the
+right. Selecting a file opens the native syntax-highlighted preview. Choose
+**Edit** to switch to the lightweight editor, then **Save** or **Cancel**.
+Before saving, the plugin compares the current disk text to the version opened
+for editing and refuses a stale draft. Text files up to 512 KiB can be edited.
+Browsing and preview work in remote sessions; editing requires a local desktop
+session.
 
 ![Project tree with a TypeScript file open in the preview](docs/screenshots/project.png)
 
-### Commit
+Git changes remain in OpenCode’s built-in **Review** panel; this plugin only
+handles project browsing and file editing.
 
-Click a changed file to compare **Before** and **After** side by side. The
-shared diff tab stays first, even when you switch files.
+## Check from source
 
-![Commit view comparing the before and after versions of a demo file](docs/screenshots/commit.png)
+The Desktop loads TypeScript directly. To run checks without installing Node
+dependencies on the host, use Docker from the plugin directory:
 
-The plugin takes a baseline the first time it sees a local session. Existing
-edits are part of that baseline. Later changes show up whether they came from
-OpenCode or another editor. Commit mode works in Git repositories, plain
-folders, and projects with nested repositories.
-
-The local server plugin keeps the last eight tracked session workspaces in
-memory. Reloading the server plugin clears them. The change list skips `.git`
-metadata and `node_modules`. Binary files and files beyond the text preview
-limit are listed without a full text preview.
-
-## Build from source
-
-Run `npm ci` and `npm run build` from the plugin directory. Add its absolute
-path to `plugins` in your global OpenCode `opencode.json(c)`.
+```sh
+docker run --rm \
+  -v "$PWD:/source:ro" \
+  node:22-bookworm \
+  bash -lc 'cp -a /source /tmp/plugin && cd /tmp/plugin && npm ci --ignore-scripts --no-audit --no-fund && npm run check && npm run format:check'
+```
 
 ## License and credits
 
