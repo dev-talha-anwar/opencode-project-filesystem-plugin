@@ -1,8 +1,8 @@
 {
-  "name": "@morozinc/opencode-project-explorer",
+  "name": "@dev-talha-anwar/opencode-project-explorer",
   "version": "0.4.0",
   "license": "MIT",
-  "repository": "git+https://github.com/ShiftHackZ/opencode-project-filesystem-plugin.git",
+  "repository": "git+https://github.com/dev-talha-anwar/opencode-project-filesystem-plugin.git",
   "keywords": [
     "opencode",
     "opencode-plugin",
